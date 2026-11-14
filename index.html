@@ -3,62 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eef1ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12161a" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Ambiente 3D que mostra o fluxo de um smart contract: assinatura, mempool, execução e registro no bloco, comparando um contrato abusivo e um conforme ao CDC.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='2' fill='%232463A8'/%3E%3Crect x='10' y='7' width='5' height='4' fill='%23F2C14E'/%3E%3Crect x='17' y='7' width='5' height='4' fill='%23F2C14E'/%3E%3Crect x='10' y='14' width='5' height='4' fill='%23F2C14E'/%3E%3Crect x='17' y='14' width='5' height='4' fill='%23F2C14E'/%3E%3Crect x='13' y='22' width='6' height='7' fill='%23F2C14E'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='2' fill='%23151A21'/%3E%3Crect x='10' y='7' width='5' height='4' fill='%23D3AC52'/%3E%3Crect x='17' y='7' width='5' height='4' fill='%23D3AC52'/%3E%3Crect x='10' y='14' width='5' height='4' fill='%23D3AC52'/%3E%3Crect x='17' y='14' width='5' height='4' fill='%23D3AC52'/%3E%3Crect x='13' y='22' width='6' height='7' fill='%23D3AC52'/%3E%3C/svg%3E">
 <style>:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); } body { margin: 0; } [hidden] { display: none !important; }</style>
 <title>Prédio do Smart Contract</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@800;900&display=swap">
 <style>
 /* Layout: palco 3D de um prédio em corte (cada andar = uma etapa da transação) à esquerda; roteiro, integridade da cadeia e feed ao vivo à direita; no celular tudo empilha */
+/* Identidade lexcode.tech: papel, tinta, selo e verde-azulado; Newsreader nos títulos, IBM Plex no texto; Montserrat só na cena 3D */
 :root {
-  --bg: #E8F0F7;
-  --surface: #FFFFFF;
-  --ink: #13202E;
-  --muted: #536476;
-  --line: #CCDAE7;
-  --chip: #EEF3F8;
-  --accent: #2463A8;
-  --accent-soft: #DCE9F7;
-  --bad: #B8312A;
-  --bad-soft: #FBE6E3;
-  --good: #1F7A45;
-  --good-soft: #E0F2E7;
-  --gold: #8A6A08;
-  --gold-soft: #FFF2CC;
-  --sky-top: #4F94D8;
-  --sky-mid: #8CC3EE;
-  --sky-low: #CBE6F8;
-  --glass: rgba(255, 255, 255, 0.92);
-  --shadow: 0 3px 10px rgba(16, 38, 66, 0.16);
-  --pill-bg: #FFFFFF;
-  --pill-ink: #13202E;
-  --cap-fill: #FFFFFF;
-  --cap-stroke: #111111;
-  --cap-shadow: rgba(0, 0, 0, 0.35);
-  --cap-bad: #FF9A8F;
-  --font-display: 'Montserrat', 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
-  --font-body: 'IBM Plex Sans', 'Segoe UI', Roboto, Arial, sans-serif;
+  --bg: #EEF1EF; --surface: #FFFFFF; --ink: #151A21; --muted: #5B6560; --line: #CCD3CD; --chip: #E4E9E5;
+  --accent: #0E7A68; --accent-soft: #DCEFEA; --seal: #946A1E; --seal-on-ink: #E6C06A;
+  --bad: #A8322B; --bad-soft: #F8E4E1; --good: #1F7A45; --good-soft: #E0F2E7; --gold: #7C581A; --gold-soft: #F4EBD9;
+  --sky-top: #4F94D8; --sky-mid: #8CC3EE; --sky-low: #CBE6F8;
+  --glass: rgba(255, 255, 255, 0.93); --shadow: 0 1px 2px rgba(21, 26, 33, 0.06), 0 8px 22px rgba(21, 26, 33, 0.08);
+  --pill-bg: #FFFFFF; --pill-ink: #151A21; --cap-fill: #FFFFFF; --cap-stroke: #111111; --cap-shadow: rgba(0, 0, 0, 0.35); --cap-bad: #FF9A8F;
+  --radius: 3px;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-scene: 'Montserrat', 'Arial Black', Arial, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0B131C; --surface: #121D29; --ink: #E3EBF3; --muted: #92A3B4; --line: #233344; --chip: #1A2836;
-    --accent: #7FB2EA; --accent-soft: #15304B; --bad: #F2897F; --bad-soft: #3A1B19;
-    --good: #73CF97; --good-soft: #11301F; --gold: #E8C55C; --gold-soft: #33290F;
+    --bg: #12161A; --surface: #1A1F24; --ink: #E9ECE7; --muted: #8B948D; --line: #2B3238; --chip: #232A30;
+    --accent: #39D3BA; --accent-soft: #133A34; --seal: #D3AC52; --seal-on-ink: #7C581A;
+    --bad: #F2897F; --bad-soft: #3A1B19; --good: #73CF97; --good-soft: #11301F; --gold: #E6C06A; --gold-soft: #3A2F14;
     --sky-top: #0A1530; --sky-mid: #1A2D52; --sky-low: #2E4972;
-    --glass: rgba(18, 29, 41, 0.9); --shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    --glass: rgba(26, 31, 36, 0.92); --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0B131C; --surface: #121D29; --ink: #E3EBF3; --muted: #92A3B4; --line: #233344; --chip: #1A2836;
-  --accent: #7FB2EA; --accent-soft: #15304B; --bad: #F2897F; --bad-soft: #3A1B19;
-  --good: #73CF97; --good-soft: #11301F; --gold: #E8C55C; --gold-soft: #33290F;
-  --sky-top: #0A1530; --sky-mid: #1A2D52; --sky-low: #2E4972;
-  --glass: rgba(18, 29, 41, 0.9); --shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
-  color-scheme: dark;
+    --bg: #12161A; --surface: #1A1F24; --ink: #E9ECE7; --muted: #8B948D; --line: #2B3238; --chip: #232A30;
+    --accent: #39D3BA; --accent-soft: #133A34; --seal: #D3AC52; --seal-on-ink: #7C581A;
+    --bad: #F2897F; --bad-soft: #3A1B19; --good: #73CF97; --good-soft: #11301F; --gold: #E6C06A; --gold-soft: #3A2F14;
+    --sky-top: #0A1530; --sky-mid: #1A2D52; --sky-low: #2E4972;
+    --glass: rgba(26, 31, 36, 0.92); --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 22px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
 }
 * { box-sizing: border-box; }
 body {
@@ -70,20 +56,20 @@ body {
 }
 .wrap { max-width: 1340px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
 h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
-h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); font-weight: 900; letter-spacing: -0.015em; line-height: 1.05; }
-h2 { font-size: 0.95rem; font-weight: 800; letter-spacing: 0.01em; }
-h3 { font-size: 1.05rem; font-weight: 800; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.1rem); font-weight: 600; letter-spacing: -0.012em; line-height: 1.04; }
+h2 { font-size: 1.18rem; font-weight: 600; }
+h3 { font-size: 1.1rem; font-weight: 600; }
 p { margin: 0; }
 .top { display: flex; flex-direction: column; gap: 8px; }
-.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent); }
+.eyebrow { font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.09em; text-transform: uppercase; color: var(--seal); }
 .lead { color: var(--muted); max-width: 70ch; font-size: 1.02rem; }
 
 /* Etapas */
-.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.flow { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .flow li { padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; min-width: 0; transition: background .25s ease; }
 .flow li + li { border-left: 1px solid var(--line); }
 .flow .n { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); letter-spacing: .04em; }
-.flow strong { font-family: var(--font-display); font-weight: 800; font-size: 0.98rem; }
+.flow strong { font-family: var(--font-display); font-weight: 600; font-size: 1.12rem; }
 .flow span.t { color: var(--muted); font-size: 0.86rem; line-height: 1.35; }
 .flow li.on { background: var(--accent-soft); }
 .flow li.on .n { color: var(--accent); }
@@ -99,33 +85,33 @@ p { margin: 0; }
 .stage-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
 /* Palco 3D */
-.stage { position: relative; width: 100%; aspect-ratio: 16 / 11; max-height: 82vh; min-height: 340px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%); }
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 11; max-height: 82vh; min-height: 340px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 45%, var(--sky-low) 100%); }
 @media (max-width: 640px) { .stage { aspect-ratio: 4 / 5; } }
 #cena { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .pills { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.pill { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: .45em; padding: .3em .8em .3em .55em; background: var(--pill-bg); color: var(--pill-ink); border: 3px solid var(--c); border-radius: 999px; font: 800 clamp(10.5px, 1.1vw, 13.5px)/1.1 var(--font-display); white-space: nowrap; box-shadow: var(--shadow); will-change: transform; transition: opacity .25s ease; }
+.pill { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: .45em; padding: .3em .8em .3em .55em; background: var(--pill-bg); color: var(--pill-ink); border: 3px solid var(--c); border-radius: 999px; font: 800 clamp(10.5px, 1.1vw, 13.5px)/1.1 var(--font-scene); white-space: nowrap; box-shadow: var(--shadow); will-change: transform; transition: opacity .25s ease; }
 .pill::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: var(--c); flex: none; }
 .pill.tx { font-family: var(--font-mono); font-weight: 500; }
 .pill.off { opacity: 0; }
-.caption { position: absolute; left: 0; right: 0; top: 6%; text-align: center; font-family: var(--font-display); font-weight: 900; font-size: clamp(30px, 6vw, 70px); line-height: 1; color: var(--cap-fill); -webkit-text-stroke: .15em var(--cap-stroke); paint-order: stroke fill; text-shadow: 0 .09em 0 var(--cap-shadow); pointer-events: none; padding-inline: 12px; }
+.caption { position: absolute; left: 0; right: 0; top: 6%; text-align: center; font-family: var(--font-scene); font-weight: 900; font-size: clamp(30px, 6vw, 70px); line-height: 1; color: var(--cap-fill); -webkit-text-stroke: .15em var(--cap-stroke); paint-order: stroke fill; text-shadow: 0 .09em 0 var(--cap-shadow); pointer-events: none; padding-inline: 12px; }
 .caption.bad { color: var(--cap-bad); }
 @media (max-width: 640px) { .caption { top: 14%; } }
 .caption.pop { animation: pop .42s cubic-bezier(.2, 1.7, .4, 1); }
 @keyframes pop { from { transform: scale(.6); } to { transform: scale(1); } }
-.narration { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: 10px; background: var(--glass); color: var(--ink); font-size: .95rem; line-height: 1.4; box-shadow: var(--shadow); }
+.narration { position: absolute; left: 12px; right: 12px; bottom: 12px; padding: 10px 14px; border-radius: var(--radius); background: var(--glass); color: var(--ink); font-size: .95rem; line-height: 1.4; box-shadow: var(--shadow); }
 .stage-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .tool { border: 1px solid var(--line); background: var(--glass); color: var(--ink); font: 600 .82rem/1 var(--font-body); padding: 7px 10px; border-radius: 999px; cursor: pointer; box-shadow: var(--shadow); }
 .tool[aria-pressed="true"] { background: var(--accent); color: var(--surface); border-color: var(--accent); }
-.loading { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; font: 700 1rem var(--font-display); color: var(--ink); background: var(--glass); }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 24px; font: 500 1.15rem var(--font-display); color: var(--ink); background: var(--glass); }
 .loading.err { color: var(--bad); }
 .loading[hidden] { display: none; }
 
 /* Cartões de estado */
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 @media (max-width: 580px) { .cards { grid-template-columns: minmax(0, 1fr); } }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .card-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.tag { font: 800 .74rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; }
+.tag { font: 600 .72rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; padding: 5px 8px; border-radius: var(--radius); }
 .card.a .tag { background: var(--bad-soft); color: var(--bad); }
 .card.b .tag { background: var(--good-soft); color: var(--good); }
 .card .sub { color: var(--muted); font-size: .86rem; }
@@ -136,20 +122,20 @@ p { margin: 0; }
 .kv dd.final { color: var(--accent); font-weight: 600; }
 @keyframes flash { 0% { background: var(--gold-soft); } 100% { background: transparent; } }
 .res { display: flex; gap: 8px; align-items: flex-start; font-size: .92rem; line-height: 1.4; padding-top: 10px; border-top: 1px solid var(--line); }
-.res .chip { flex: none; font: 700 .74rem/1 var(--font-display); padding: 5px 8px; border-radius: 6px; background: var(--chip); color: var(--muted); margin-top: 1px; }
+.res .chip { flex: none; font: 600 .74rem/1 var(--font-body); padding: 5px 8px; border-radius: var(--radius); background: var(--chip); color: var(--muted); margin-top: 1px; }
 .res[data-st="ok"] .chip, .res[data-st="zero"] .chip { background: var(--good-soft); color: var(--good); }
 .res[data-st="revert"] .chip { background: var(--bad-soft); color: var(--bad); }
 .lei { font-size: .84rem; color: var(--muted); }
 .lei:empty { display: none; }
 
 /* Painel lateral */
-.side { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; display: flex; flex-direction: column; min-width: 0; }
+.side { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); display: flex; flex-direction: column; min-width: 0; }
 .sec { padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .sec + .sec { border-top: 1px solid var(--line); }
 .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-.clock { font-family: var(--font-mono); font-size: .8rem; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clock { font-family: var(--font-mono); font-size: .8rem; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: var(--radius); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .controls { display: flex; gap: 8px; flex-wrap: wrap; }
-.btn { font: 600 .92rem/1.2 var(--font-body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 9px 13px; border-radius: 8px; cursor: pointer; transition: border-color .15s, background .15s; }
+.btn { font: 600 .92rem/1.2 var(--font-body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 9px 13px; border-radius: var(--radius); cursor: pointer; transition: border-color .15s, background .15s; }
 .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
 .btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
@@ -157,9 +143,9 @@ p { margin: 0; }
 button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .opts { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-size: .88rem; color: var(--muted); }
 .opts label { display: inline-flex; gap: 6px; align-items: center; }
-.opts select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 3px 6px; }
+.opts select { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 3px 6px; }
 .steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-.steps button { width: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; padding: 6px 8px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 .9rem/1.3 var(--font-body); cursor: pointer; }
+.steps button { width: 100%; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; padding: 6px 8px; border-radius: var(--radius); border: 1px solid transparent; background: transparent; color: var(--ink); font: 500 .9rem/1.3 var(--font-body); cursor: pointer; }
 .steps button:hover:not(:disabled) { background: var(--chip); }
 .steps button:disabled { cursor: not-allowed; }
 .steps .n { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 600 .78rem/1 var(--font-mono); background: var(--chip); color: var(--muted); }
@@ -167,7 +153,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .steps li.cur button { border-color: var(--accent); background: var(--accent-soft); }
 .steps li.cur .n { background: var(--accent); color: var(--surface); }
 .hint { font-size: .84rem; color: var(--muted); }
-.chain-status { font-size: .9rem; padding: 8px 10px; border-radius: 8px; background: var(--good-soft); color: var(--good); font-weight: 600; }
+.chain-status { font-size: .9rem; padding: 8px 10px; border-radius: var(--radius); background: var(--good-soft); color: var(--good); font-weight: 600; }
 .chain-status.bad { background: var(--bad-soft); color: var(--bad); }
 .chain-status code { font-family: var(--font-mono); font-weight: 500; font-size: .82rem; }
 .feed { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; max-height: 330px; overflow-y: auto; }
@@ -179,7 +165,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 .feed li[data-tone="gold"] .who { color: var(--gold); }
 
 /* Legenda do prédio */
-.legend { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.legend { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
 .legend dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; }
 @media (max-width: 860px) { .legend dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .legend dl { grid-template-columns: minmax(0, 1fr); } }
@@ -191,21 +177,85 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 @media (prefers-reduced-motion: reduce) {
   .caption.pop, .kv dd.flash { animation: none; }
 }
+
+/* Laboratório de Smart Contracts: barra, rodapé e glossário (iguais nas duas páginas) */
+.skip { position: absolute; left: max(16px, env(safe-area-inset-left, 0px)); top: -64px; z-index: 50; background: var(--ink); color: var(--bg); padding: 10px 14px; border-radius: var(--radius); font: 600 .9rem var(--font-body); text-decoration: none; }
+.skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); }
+.lab-barra { display: flex; flex-direction: row; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+.lab-marca { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; min-width: 0; color: var(--ink); text-decoration: none; }
+.lab-marca b { font: 600 .8rem/1 var(--font-mono); letter-spacing: .2em; }
+.lab-marca span { font: italic 500 1.15rem/1.2 var(--font-display); color: var(--muted); transition: color .15s ease; }
+.lab-marca:hover span { color: var(--ink); }
+.lab-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.lab-nav a { display: inline-flex; align-items: baseline; gap: 8px; padding: 9px 13px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); text-decoration: none; font: 500 .93rem/1.2 var(--font-body); transition: border-color .15s ease, background-color .15s ease, color .15s ease; }
+.lab-nav a .art { font: 500 .72rem/1 var(--font-mono); letter-spacing: .04em; color: var(--seal); }
+.lab-nav a:hover { border-color: var(--accent); }
+.lab-nav a:active { transform: translateY(1px); }
+.lab-nav a[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.lab-nav a[aria-current="page"] .art { color: var(--seal-on-ink); }
+.lab-nav a:focus-visible, .lab-marca:focus-visible, .lab-rodape a:focus-visible, .skip:focus-visible, .glossario a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lab-rodape { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 24px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
+.lab-rodape p { margin: 0; }
+.lab-rodape a { color: var(--ink); text-underline-offset: 3px; }
+.lab-rodape .lab-assinatura a { font-family: var(--font-mono); color: var(--accent); }
+.glossario dl { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 32px; }
+@media (max-width: 720px) { .glossario dl { grid-template-columns: minmax(0, 1fr); } }
+.glossario dl > div { min-width: 0; }
+.glossario dt { font-weight: 600; }
+.glossario dd { margin: 2px 0 0; color: var(--muted); font-size: .92rem; max-width: 62ch; }
+.como-usar { list-style: none; counter-reset: passo; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: .94rem; }
+.como-usar li { counter-increment: passo; position: relative; padding-left: 2.2em; max-width: 38ch; }
+.como-usar li::before { content: counter(passo); position: absolute; left: 0; top: .15em; font: 600 .76rem/1 var(--font-mono); color: var(--seal); border: 1px solid var(--seal); border-radius: var(--radius); padding: 3px 6px; }
+[id] { scroll-margin-top: 16px; }
+
+/* Prédio: conteúdo principal, palco e ponte para o Revisor */
+.lab-main { display: flex; flex-direction: column; gap: 18px; }
+.tool-prim { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.tool-prim:disabled { opacity: .55; cursor: not-allowed; }
+.tool:hover:not(:disabled) { border-color: var(--accent); }
+.btn:active:not(:disabled), .tool:active:not(:disabled) { transform: translateY(1px); }
+.link-revisor { margin-left: auto; font-size: .86rem; color: var(--accent); text-underline-offset: 3px; }
+.valores { font-size: .86rem; color: var(--muted); }
+.ponte { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 20px; align-items: center; }
+.ponte::after { content: ""; position: absolute; inset: -4px; border: 3px solid var(--accent); border-radius: var(--radius); opacity: 0; pointer-events: none; }
+.ponte.destaque::after { animation: destaque 2.6s ease; }
+@keyframes destaque { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
+.ponte .texto { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ponte p { color: var(--muted); max-width: 64ch; }
+@media (max-width: 720px) { .ponte { grid-template-columns: minmax(0, 1fr); } }
+a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+.glossario { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.nota-final { color: var(--muted); font-size: .84rem; max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { .ponte.destaque::after { animation: none; opacity: 1; } }
 </style>
 </head>
 <body>
 <div class="wrap">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header class="lab-barra">
+  <a class="lab-marca" href="https://smart.lexcode.tech/"><b translate="no">LEXCODE</b><span>Laboratório de Smart Contracts</span></a>
+  <nav class="lab-nav" aria-label="Ferramentas do laboratório">
+    <a href="https://smart.lexcode.tech/" aria-current="page"><span class="art">Art. 1º</span>Como funciona</a>
+    <a href="https://revisor.lexcode.tech/"><span class="art">Art. 2º</span>Analisar um contrato</a>
+  </nav>
+</header>
+<main id="conteudo" class="lab-main">
   <header class="top">
-    <p class="eyebrow">Ambiente 3D · fluxo de um smart contract</p>
+    <p class="eyebrow">Art. 1º · Como funciona um smart contract</p>
     <h1>Prédio do Smart Contract</h1>
-    <p class="lead">Cada andar é uma etapa da transação e o elevador leva o envelope assinado de uma etapa para a outra. A mesma ação chega a dois contratos de venda de ingressos: o A tem cláusulas abusivas escritas em código, o B segue o CDC.</p>
+    <p class="lead">Cada andar do prédio é uma etapa de uma transação na blockchain, e o elevador leva o pedido assinado de uma etapa para a outra. A mesma ação chega a dois contratos de venda de ingressos: o A tem cláusulas abusivas escritas em código, o B segue o CDC.</p>
+    <ol class="como-usar" aria-label="Como usar">
+      <li>Clique em <b>Próximo passo</b>, no palco ou no roteiro guiado.</li>
+      <li>Acompanhe a transação subir o prédio, andar por andar.</li>
+      <li>Compare o resultado nos contratos A e B, logo abaixo do palco.</li>
+    </ol>
   </header>
 
   <ol class="flow" id="flow" aria-label="Etapas de uma transação">
     <li><span class="n">1 · térreo</span><strong>Assinatura</strong><span class="t">A carteira assina com a chave privada.</span></li>
-    <li><span class="n">2 · 1º andar</span><strong>Envio à rede</strong><span class="t">A transação espera no mempool.</span></li>
-    <li><span class="n">3 · 2º andar</span><strong>Execução do código</strong><span class="t">Os nós rodam a função: executa ou reverte.</span></li>
-    <li><span class="n">4 · 3º andar</span><strong>Registro no bloco</strong><span class="t">O resultado entra no bloco ligado ao anterior pelo hash.</span></li>
+    <li><span class="n">2 · 1º andar</span><strong>Envio à rede</strong><span class="t">A transação espera no mempool, a fila da rede.</span></li>
+    <li><span class="n">3 · 2º andar</span><strong>Execução do código</strong><span class="t">Os nós validadores rodam a função: ela executa ou é revertida.</span></li>
+    <li><span class="n">4 · 3º andar</span><strong>Registro no bloco</strong><span class="t">O resultado entra num bloco, ligado ao anterior pelo hash, a impressão digital do bloco.</span></li>
   </ol>
 
   <div class="main">
@@ -215,6 +265,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <div class="pills" id="pills" aria-hidden="true"></div>
         <div class="caption" id="caption" aria-hidden="true"></div>
         <div class="stage-tools">
+          <button class="tool tool-prim" id="btnNextStage" type="button">Próximo passo</button>
           <button class="tool" id="btnGeral" type="button">Visão geral</button>
           <button class="tool" id="btnCam" type="button" aria-pressed="false">Câmera livre</button>
         </div>
@@ -224,7 +275,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
 
       <div class="cards">
         <article class="card a" aria-labelledby="hA">
-          <div class="card-head"><span class="tag">Contrato A</span><h3 id="hA">Abusivo</h3></div>
+          <div class="card-head"><span class="tag">Contrato A</span><h2 id="hA">Abusivo</h2><a class="link-revisor" href="https://revisor.lexcode.tech/#exemplo-abusivo">Analisar no Revisor →</a></div>
           <p class="sub">O dono muda o preço na hora, pausa tudo e saca quando quiser. Não existe reembolso.</p>
           <dl class="kv">
             <dt>Preço do ingresso</dt><dd id="aPreco">R$ 200</dd>
@@ -237,7 +288,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <p class="lei" id="aLei"></p>
         </article>
         <article class="card b" aria-labelledby="hB">
-          <div class="card-head"><span class="tag">Contrato B</span><h3 id="hB">Conforme</h3></div>
+          <div class="card-head"><span class="tag">Contrato B</span><h2 id="hB">Conforme</h2><a class="link-revisor" href="https://revisor.lexcode.tech/#exemplo-conforme">Analisar no Revisor →</a></div>
           <p class="sub">Preço novo só vale após 48h de aviso, arrependimento em 7 dias e a pausa não bloqueia a saída.</p>
           <dl class="kv">
             <dt>Preço do ingresso</dt><dd id="bPreco">R$ 200</dd>
@@ -250,9 +301,19 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
           <p class="lei" id="bLei"></p>
         </article>
       </div>
+      <p class="valores">Os valores em reais representam um token de teste. O consumidor começa com R$ 1.000 em cada contrato.</p>
+
+      <aside class="ponte" id="ponte" aria-labelledby="hPonte">
+        <div class="texto">
+          <p class="eyebrow">Art. 2º · Próximo passo</p>
+          <h2 id="hPonte">Analise estes contratos no Revisor</h2>
+          <p>O Revisor lê o código e aponta as possíveis violações ao CDC, com a linha, o fundamento e um remédio. Os contratos A e B deste prédio já estão lá como exemplo.</p>
+        </div>
+        <div class="controls"><a class="btn primary" href="https://revisor.lexcode.tech/#exemplo-abusivo">Analisar o contrato A</a><a class="btn" href="https://revisor.lexcode.tech/#exemplo-conforme">Analisar o contrato B</a></div>
+      </aside>
     </section>
 
-    <aside class="side" aria-label="Roteiro, integridade e feed">
+    <aside class="side" aria-label="Roteiro, integridade da cadeia e registro">
       <section class="sec" aria-labelledby="hRot">
         <div class="sec-head"><h2 id="hRot">Roteiro guiado</h2><span class="clock" id="clockChip">Dia 0 · 10:00</span></div>
         <div class="controls">
@@ -274,7 +335,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
         <ol class="steps" id="steps"></ol>
       </section>
 
-      <section class="sec" aria-labelledby="hChain">
+      <section class="sec" id="integridade" aria-labelledby="hChain">
         <h2 id="hChain">Integridade da cadeia</h2>
         <p class="chain-status" id="chainStatus">Cadeia íntegra · 1 bloco (gênese).</p>
         <button class="btn" id="btnTamper" type="button" disabled>Adulterar o bloco #1</button>
@@ -282,7 +343,7 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
       </section>
 
       <section class="sec" aria-labelledby="hFeed">
-        <h2 id="hFeed">Feed ao vivo</h2>
+        <h2 id="hFeed">Registro dos acontecimentos</h2>
         <ol class="feed" id="feed" aria-live="polite"></ol>
       </section>
     </aside>
@@ -300,7 +361,32 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
     </dl>
   </section>
 
-  <p class="foot">Simulação didática, sem rede real: valores em reais representam um token de teste e os hashes são SHA-256 calculados no navegador. O roteiro e os contratos vêm do laboratório de smart contracts; o visual segue a skill de vídeo explicativo 3D (low-poly, legenda palavra por palavra e etiquetas em pílula), com a metáfora de prédio, salas, elevador e feed ao vivo da Habblaud.</p>
+  <section class="glossario" aria-labelledby="hGlos">
+    <h2 id="hGlos">Glossário para quem é do Direito</h2>
+    <dl>
+      <div><dt>Smart contract</dt><dd>Programa publicado na blockchain que executa as regras escritas no código. Se o código permite uma ação, ela executa; se não permite, nenhuma ordem externa a faz executar.</dd></div>
+      <div><dt>Carteira e chave privada</dt><dd>A carteira guarda a chave privada, que funciona como assinatura: quem tem a chave autoriza transações em nome da conta.</dd></div>
+      <div><dt>Transação</dt><dd>Pedido assinado para chamar uma função do contrato, como comprar() ou arrepender().</dd></div>
+      <div><dt>Mempool</dt><dd>Fila da rede onde as transações assinadas esperam até um validador incluí-las num bloco.</dd></div>
+      <div><dt>Nó validador</dt><dd>Computador da rede que executa o código e confirma o resultado. Todos executam o mesmo código e chegam ao mesmo resultado.</dd></div>
+      <div><dt>Transação revertida</dt><dd>Quando uma regra do código não é cumprida, a transação é desfeita e nada muda. Ela fica registrada e a taxa da rede é cobrada mesmo assim.</dd></div>
+      <div><dt>Bloco e hash</dt><dd>O bloco reúne transações; o hash é uma impressão digital do conteúdo. Cada bloco guarda o hash do anterior, então alterar um bloco quebra a cadeia.</dd></div>
+      <div><dt>Taxa da rede (gas)</dt><dd>Valor pago à rede para executar uma transação. Quem chama a função paga, inclusive quando pede um reembolso.</dd></div>
+      <div><dt>Dono do contrato (owner)</dt><dd>Conta com poderes especiais definidos no código, como mudar o preço, pausar ou sacar. Na relação de consumo, costuma ser o fornecedor.</dd></div>
+      <div><dt>Pausa</dt><dd>Função que trava partes do contrato. Pode ser legítima para novas vendas; vira problema quando trava a saída do consumidor.</dd></div>
+      <div><dt>Contrato atualizável</dt><dd>Contrato cujo código o dono pode trocar depois. As regras que valem hoje podem não valer amanhã.</dd></div>
+      <div><dt>Multisig</dt><dd>Conta controlada por várias chaves, que exige mais de uma assinatura para agir. Reduz o risco de um único dono.</dd></div>
+      <div><dt>Reentrância</dt><dd>Falha em que um contrato atacante chama de novo a função de pagamento antes de o saldo ser zerado, levando valores de outras pessoas.</dd></div>
+      <div><dt>Token</dt><dd>Unidade digital emitida por um contrato, como uma moeda estável ou pontos. Aqui, os valores em reais representam um token de teste.</dd></div>
+    </dl>
+  </section>
+
+  <p class="nota-final">Simulação didática, sem rede real: os valores em reais representam um token de teste e os hashes são SHA-256 calculados no navegador.</p>
+</main>
+<footer class="lab-rodape">
+  <p>Laboratório de Smart Contracts: <a href="https://smart.lexcode.tech/">Art. 1º Como funciona</a> · <a href="https://revisor.lexcode.tech/">Art. 2º Analisar um contrato</a></p>
+  <p class="lab-assinatura">Desenvolvida por <a href="https://lexcode.tech/#fundador" translate="no">lexcode.tech</a></p>
+</footer>
 </div>
 
 <script>
@@ -1151,6 +1237,8 @@ function renderSteps() {
 function ui() {
   $('btnNext').disabled = running || next >= STEPS.length;
   $('btnNext').textContent = next >= STEPS.length ? 'Roteiro concluído' : `Próximo passo (${next + 1} de ${STEPS.length})`;
+  $('btnNextStage').disabled = $('btnNext').disabled;
+  $('btnNextStage').textContent = next >= STEPS.length ? 'Roteiro concluído' : `Próximo passo (${next + 1} de ${STEPS.length})`;
   $('btnAuto').textContent = autoplay ? 'Pausar no fim do passo' : 'Reproduzir tudo';
   $('btnAuto').disabled = next >= STEPS.length && !running;
   renderSteps();
@@ -1303,10 +1391,12 @@ async function applyInstant(i) {
 
 function finalSummary() {
   setFlow(-1);
-  narrate(`Fim do roteiro. Com o mesmo saldo inicial de R$ 1.000, o consumidor termina com ${brl(S.A.consumidor)} no contrato A e ${brl(S.B.consumidor)} no contrato B.`);
+  narrate(`Fim do roteiro. Com o mesmo saldo inicial de R$ 1.000, o consumidor termina com ${brl(S.A.consumidor)} no contrato A e ${brl(S.B.consumidor)} no contrato B. Para ver as possíveis violações do contrato A no código, use o Revisor, logo abaixo dos cartões.`);
   say([brl(S.A.consumidor), 'contra', brl(S.B.consumidor)], 600);
   feed('Resultado', `consumidor termina com ${brl(S.A.consumidor)} no A e ${brl(S.B.consumidor)} no B.`, 'gold');
   quiet(moveCam(viewGeral, 1400));
+  const pt = $('ponte');
+  if (pt) { pt.classList.remove('destaque'); void pt.offsetWidth; pt.classList.add('destaque'); }
 }
 
 async function runNext() {
@@ -1363,6 +1453,7 @@ async function jumpTo(k) {
 }
 
 $('btnNext').addEventListener('click', () => runNext());
+$('btnNextStage').addEventListener('click', () => runNext());
 $('btnAuto').addEventListener('click', () => {
   autoplay = !autoplay; ui();
   if (autoplay && !running) runNext();
@@ -1509,7 +1600,15 @@ applyTheme();
 resize();
 lastView = viewGeral;
 setCam(viewGeral());
-resetWorld().then(() => { ui(); }).catch(() => {});
+function irParaHash() {
+  const m = /^#passo-([1-8])$/.exec(location.hash);
+  if (!m) return false;
+  jumpTo(+m[1] - 1);
+  stage.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+  return true;
+}
+resetWorld().then(() => { ui(); irParaHash(); }).catch(() => {});
+window.addEventListener('hashchange', irParaHash);
 Promise.all(['800 29px Montserrat', '900 92px Montserrat', '500 25px "IBM Plex Mono"'].map(f => document.fonts.load(f)))
   .catch(() => {})
   .finally(() => { drawScreens(); chain.forEach(drawBlockFace); setClock(S.t); });
